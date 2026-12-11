@@ -264,31 +264,37 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   SpecTile(
                     label: 'Installed version',
                     value: _installedVersion,
-                    caption: 'Checked automatically each time the app starts',
+                    caption: UpdateService.storeManaged
+                        ? 'Updates arrive through the App Store'
+                        : 'Checked automatically each time the app starts',
                   ),
-                  const SizedBox(height: 12),
-                  OutlinedButton.icon(
-                    onPressed: _checkingForUpdate ? null : _checkForUpdate,
-                    icon: _checkingForUpdate
-                        ? const SizedBox(
-                            height: 15,
-                            width: 15,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: AppColors.primaryDeep,
-                            ),
-                          )
-                        : const Icon(Icons.refresh, size: 18),
-                    label: Text(
-                      _checkingForUpdate ? 'Checking…' : 'Check for Updates',
+                  // On an iPhone or iPad the App Store does the updating, so
+                  // there is nothing here to check.
+                  if (!UpdateService.storeManaged) ...[
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      onPressed: _checkingForUpdate ? null : _checkForUpdate,
+                      icon: _checkingForUpdate
+                          ? const SizedBox(
+                              height: 15,
+                              width: 15,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: AppColors.primaryDeep,
+                              ),
+                            )
+                          : const Icon(Icons.refresh, size: 18),
+                      label: Text(
+                        _checkingForUpdate ? 'Checking…' : 'Check for Updates',
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.primaryDeep,
+                        side: const BorderSide(color: AppColors.border),
+                        padding: const EdgeInsets.symmetric(vertical: 13),
+                        minimumSize: const Size.fromHeight(0),
+                      ),
                     ),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.primaryDeep,
-                      side: const BorderSide(color: AppColors.border),
-                      padding: const EdgeInsets.symmetric(vertical: 13),
-                      minimumSize: const Size.fromHeight(0),
-                    ),
-                  ),
+                  ],
                 ],
               ),
             ),

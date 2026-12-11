@@ -85,8 +85,8 @@ things have to be true:
   ```
 
 Plain-http access is enabled for development via `usesCleartextTraffic`
-(Android) and `NSAllowsLocalNetworking` (iOS). Remove both once the API is
-served over https.
+(Android) and `NSAllowsLocalNetworking` (iOS). The iOS one only covers
+addresses on the local network; everything else there must be https.
 
 ### Signing in
 
@@ -115,6 +115,15 @@ tagged `v<version>`. No hosting service is involved.
 One thing is still outstanding before the first real release: signing falls
 back to the debug key, which will break updates the moment a build is made on
 a second machine.
+
+## iPhone and iPad (App Store)
+
+The iOS build is made on a Mac with `sh tool/build_ipa.sh` and uploaded through
+App Store Connect. What is set up, what Apple needs, and the steps are in
+[../docs/app-store.md](../docs/app-store.md).
+
+Two things differ from Android there: the App Store does the updating, so the
+`version.json` check is off, and there are no phone notifications yet.
 
 ## Checks
 

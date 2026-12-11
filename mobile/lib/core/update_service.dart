@@ -246,6 +246,16 @@ class UpdateService extends ChangeNotifier {
   /// "a newer version exists".
   static bool get canInstall => ApkInstaller.isSupported && UpdateStorage.isSupported;
 
+  /// True where the App Store delivers the updates, which is iOS.
+  ///
+  /// Apple does not let an app update itself by any other route, and the
+  /// manifest only ever describes an APK, so there the check does not run at
+  /// all: no prompt at launch and no button in Settings. It would be worse
+  /// than useless otherwise - a release marked mandatory puts up a dialog
+  /// that cannot be dismissed, and on an iPhone it has nothing to install.
+  static bool get storeManaged =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+
   /// The version the user is running, straight from the installed package.
   static Future<UpdateCheck> installedOnly() async {
     final info = await PackageInfo.fromPlatform();

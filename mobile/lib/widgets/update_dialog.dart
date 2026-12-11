@@ -11,6 +11,9 @@ import '../core/update_service.dart';
 /// and the user carries on with the app they already have. A release the user
 /// dismissed with "Later" is not raised again either — unless it is mandatory.
 Future<void> checkForUpdateOnStartup(BuildContext context) async {
+  // On iOS the App Store updates the app; see [UpdateService.storeManaged].
+  if (UpdateService.storeManaged) return;
+
   final UpdateCheck result;
   try {
     result = await UpdateService.check();

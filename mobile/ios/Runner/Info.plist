@@ -8,13 +8,24 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
 	<string>CMMS</string>
-	<!-- Allows plain-http calls to a StockMaster API on the local network
-	     during development. Drop this once the API is served over https. -->
+	<!-- Plain http is allowed to addresses on the local network only, for a
+	     plant that runs the API on its own LAN (the "Server address" sheet).
+	     Everything else, the hosted server included, must be https. -->
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<!-- iOS asks before an app may reach the local network. The app only does
+	     so when the hosted server does not answer and it looks for one on the
+	     Wi-Fi, or when someone types a LAN address into "Server address". -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>CMMS looks for the Manna CMMS server on your Wi-Fi network when the hosted server cannot be reached.</string>
+	<!-- Export compliance: the app's only encryption is the https that iOS
+	     itself provides, which is exempt. Declared here so App Store Connect
+	     does not ask the question again on every upload. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -33,16 +44,18 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<!-- Product photos are captured / picked when drafting a stock request. -->
+	<!-- A photo is taken or picked for a product, for the machine in a
+	     breakdown report and for the item on a low-value purchase. App Review
+	     reads these, so each says what the photo is for. -->
 	<key>NSCameraUsageDescription</key>
-	<string>StockMaster uses the camera to photograph products you add to stock.</string>
+	<string>CMMS uses the camera so you can attach a photo to a product, a breakdown report or a purchase.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>StockMaster needs photo access so you can attach a product image from your gallery.</string>
+	<string>CMMS uses your photo library so you can attach an existing photo to a product, a breakdown report or a purchase.</string>
 	<!-- A punch in or out records where the phone was, when it can tell. Without
 	     this key every location call refuses with "Permission definitions not
 	     found in the app's Info.plist". -->
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Manna CMMS records where you were when you punch in and out.</string>
+	<string>CMMS records where you are at the moment you punch in or out for attendance. It does not follow your location at any other time.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockmaster/core/update_config.dart';
 import 'package:stockmaster/core/update_service.dart';
@@ -149,6 +150,23 @@ void main() {
       expect(formatBytes(0), '0 MB');
       expect(formatBytes(2048), '2 KB');
       expect(formatBytes(24117248), '23.0 MB');
+    });
+  });
+
+  group('storeManaged', () {
+    // The App Store build must never offer its own update: Apple forbids it,
+    // and a mandatory release would leave an iPhone on a dialog with no exit.
+    tearDown(() => debugDefaultTargetPlatformOverride = null);
+
+    test('leaves updating to the App Store on iOS', () {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      expect(UpdateService.storeManaged, isTrue);
+      expect(UpdateService.canInstall, isFalse);
+    });
+
+    test('keeps the in-app updater on Android', () {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      expect(UpdateService.storeManaged, isFalse);
     });
   });
 }
